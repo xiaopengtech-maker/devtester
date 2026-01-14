@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cài đặt - Viettel Payment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-label .required {
+            color: #dc3545;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: 'Courier New', monospace;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-input.error {
+            border-color: #dc3545;
+        }
+
+        .form-help {
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        .form-error {
+            font-size: 12px;
+            color: #dc3545;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-error.show {
+            display: block;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .config-preview {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .config-preview h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .config-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .config-item:last-child {
+            border-bottom: none;
+        }
+
+        .config-key {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .config-value {
+            color: #333;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            word-break: break-all;
+            max-width: 60%;
+            text-align: right;
+        }
+
+        .test-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+        }
+
+        .test-section h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚙️ Cài đặt API</h1>
+            <a href="index.html" class="back-btn">← Quay lại</a>
+        </div>
+
+        <div class="alert alert-info show">
+            <strong>ℹ️ Hướng dẫn:</strong> Nhập ISDN và Token từ Viettel để tạo link thanh toán. Bạn có thể lấy token từ extension hoặc từ trang Viettel.
+        </div>
+
+        <div id="alertSuccess" class="alert alert-success"></div>
+        <div id="alertError" class="alert alert-error"></div>
+
+        <form id="settingsForm">
+            <div class="form-group">
+                <label class="form-label">
+                    📱 ISDN (Số điện thoại) <span class="required">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="isdn" 
+                    class="form-input" 
+                    placeholder="84866793764"
+                    required
+                >
+                <div class="form-help">Số điện thoại Viettel (bắt đầu bằng 84)</div>
+                <div id="isdnError" class="form-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">
+                    🔑 Token <span class="required">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="token" 
+                    class="form-input" 
+                    placeholder="3c4ac9ef-7566-4601-bfa7-b08649849c60-d2ViXzg0ODY2NzkzNzY0"
+                    required
+                >
+                <div class="form-help">Token từ Viettel API (định dạng UUID-base64)</div>
+                <div id="tokenError" class="form-error"></div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-primary">
+                    💾 Lưu cấu hình
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="loadDefaultConfig()">
+                    🔄 Mặc định
+                </button>
+                <button type="button" class="btn btn-danger" onclick="clearConfig()">
+                    🗑️ Xóa
+                </button>
+            </div>
+        </form>
+
+        <div class="config-preview">
+            <h3>📋 Cấu hình hiện tại</h3>
+            <div class="config-item">
+                <span class="config-key">ISDN:</span>
+                <span class="config-value" id="previewIsdn">Chưa cấu hình</span>
+            </div>
+            <div class="config-item">
+                <span class="config-key">Token:</span>
+                <span class="config-value" id="previewToken">Chưa cấu hình</span>
+            </div>
+            <div class="config-item">
+                <span class="config-key">Language:</span>
+                <span class="config-value" id="previewLang">vi</span>
+            </div>
+            <div class="config-item">
+                <span class="config-key">Pay Code:</span>
+                <span class="config-value" id="previewPayCode">topup_web</span>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🧪 Test API</h3>
+            <button type="button" class="btn btn-primary" onclick="testAPI()" style="width: 100%;">
+                🚀 Test kết nối API
+            </button>
+            <div class="loading" id="testLoading">
+                <div class="spinner"></div>
+                <p style="margin-top: 10px; color: #666;">Đang test API...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cấu hình mặc định
+        const DEFAULT_CONFIG = {
+            isdn: '84866793764',
+            token: '3c4ac9ef-7566-4601-bfa7-b08649849c60-d2ViXzg0ODY2NzkzNzY0',
+            lang: 'vi',
+            pay_code: 'topup_web'
+        };
+
+        // Load cấu hình khi trang load
+        window.addEventListener('DOMContentLoaded', function() {
+            loadConfig();
+        });
+
+        // Load cấu hình từ localStorage
+        function loadConfig() {
+            const config = getConfig();
+            
+            document.getElementById('isdn').value = config.isdn || '';
+            document.getElementById('token').value = config.token || '';
+            
+            updatePreview();
+        }
+
+        // Lấy cấu hình từ localStorage
+        function getConfig() {
+            const saved = localStorage.getItem('viettel_payment_config');
+            if (saved) {
+                try {
+                    return JSON.parse(saved);
+                } catch (e) {
+                    console.error('Error parsing config:', e);
+                }
+            }
+            return DEFAULT_CONFIG;
+        }
+
+        // Lưu cấu hình
+        function saveConfig(config) {
+            localStorage.setItem('viettel_payment_config', JSON.stringify(config));
+        }
+
+        // Validate ISDN
+        function validateIsdn(isdn) {
+            if (!isdn) {
+                return 'ISDN không được để trống';
+            }
+            if (!/^84\d{9,10}$/.test(isdn)) {
+                return 'ISDN phải bắt đầu bằng 84 và có 11-12 số';
+            }
+            return null;
+        }
+
+        // Validate Token
+        function validateToken(token) {
+            if (!token) {
+                return 'Token không được để trống';
+            }
+            if (token.length < 20) {
+                return 'Token không hợp lệ (quá ngắn)';
+            }
+            if (!token.includes('-')) {
+                return 'Token không đúng định dạng (thiếu dấu -)';
+            }
+            return null;
+        }
+
+        // Xử lý submit form
+        document.getElementById('settingsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const isdn = document.getElementById('isdn').value.trim();
+            const token = document.getElementById('token').value.trim();
+            
+            // Reset errors
+            document.getElementById('isdnError').classList.remove('show');
+            document.getElementById('tokenError').classList.remove('show');
+            document.getElementById('isdn').classList.remove('error');
+            document.getElementById('token').classList.remove('error');
+            
+            // Validate
+            let hasError = false;
+            
+            const isdnError = validateIsdn(isdn);
+            if (isdnError) {
+                document.getElementById('isdnError').textContent = isdnError;
+                document.getElementById('isdnError').classList.add('show');
+                document.getElementById('isdn').classList.add('error');
+                hasError = true;
+            }
+            
+            const tokenError = validateToken(token);
+            if (tokenError) {
+                document.getElementById('tokenError').textContent = tokenError;
+                document.getElementById('tokenError').classList.add('show');
+                document.getElementById('token').classList.add('error');
+                hasError = true;
+            }
+            
+            if (hasError) {
+                showAlert('error', '❌ Vui lòng kiểm tra lại thông tin nhập vào');
+                return;
+            }
+            
+            // Lưu cấu hình
+            const config = {
+                isdn: isdn,
+                token: token,
+                lang: 'vi',
+                pay_code: 'topup_web'
+            };
+            
+            saveConfig(config);
+            updatePreview();
+            showAlert('success', '✅ Đã lưu cấu hình thành công!');
+        });
+
+        // Load cấu hình mặc định
+        function loadDefaultConfig() {
+            if (confirm('Bạn có chắc muốn reset về cấu hình mặc định?')) {
+                document.getElementById('isdn').value = DEFAULT_CONFIG.isdn;
+                document.getElementById('token').value = DEFAULT_CONFIG.token;
+                
+                saveConfig(DEFAULT_CONFIG);
+                updatePreview();
+                showAlert('success', '✅ Đã reset về cấu hình mặc định!');
+            }
+        }
+
+        // Xóa cấu hình
+        function clearConfig() {
+            if (confirm('Bạn có chắc muốn xóa toàn bộ cấu hình?')) {
+                localStorage.removeItem('viettel_payment_config');
+                document.getElementById('isdn').value = '';
+                document.getElementById('token').value = '';
+                updatePreview();
+                showAlert('success', '✅ Đã xóa cấu hình!');
+            }
+        }
+
+        // Cập nhật preview
+        function updatePreview() {
+            const config = getConfig();
+            
+            document.getElementById('previewIsdn').textContent = config.isdn || 'Chưa cấu hình';
+            document.getElementById('previewToken').textContent = config.token ? 
+                config.token.substring(0, 30) + '...' : 'Chưa cấu hình';
+            document.getElementById('previewLang').textContent = config.lang || 'vi';
+            document.getElementById('previewPayCode').textContent = config.pay_code || 'topup_web';
+        }
+
+        // Test API
+        async function testAPI() {
+            const config = getConfig();
+            
+            if (!config.isdn || !config.token) {
+                showAlert('error', '❌ Vui lòng cấu hình ISDN và Token trước khi test!');
+                return;
+            }
+            
+            document.getElementById('testLoading').classList.add('show');
+            
+            try {
+                const response = await fetch(`/api/payment?isdn=${config.isdn}&token=${config.token}&lang=${config.lang}&pay_code=${config.pay_code}`, {
+                    method: 'GET'
+                });
+                
+                const data = await response.json();
+                
+                console.log('Test API Response:', data);
+                
+                if (data.errorCode === 0 || (data.data && data.data.create_token_url)) {
+                    showAlert('success', '✅ Test API thành công! API hoạt động bình thường.');
+                } else {
+                    showAlert('error', '❌ Test API thất bại: ' + (data.message || 'Lỗi không xác định'));
+                }
+            } catch (error) {
+                showAlert('error', '❌ Lỗi khi test API: ' + error.message);
+                console.error('Test error:', error);
+            } finally {
+                document.getElementById('testLoading').classList.remove('show');
+            }
+        }
+
+        // Hiển thị alert
+        function showAlert(type, message) {
+            const alertId = type === 'success' ? 'alertSuccess' : 'alertError';
+            const alertEl = document.getElementById(alertId);
+            
+            alertEl.textContent = message;
+            alertEl.classList.add('show');
+            
+            setTimeout(() => {
+                alertEl.classList.remove('show');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
